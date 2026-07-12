@@ -388,12 +388,14 @@ textarea:focus {
   position: fixed;
   inset: 0;
   z-index: 100;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   padding: 16px;
   background: rgba(6, 8, 14, 0.82);
   backdrop-filter: blur(6px);
   animation: fade 0.2s ease;
+  overflow: auto;
 }
 
 @keyframes fade {
@@ -403,20 +405,25 @@ textarea:focus {
 }
 
 .cam-inner {
+  display: flex;
+  flex-direction: column;
   width: 100%;
   max-width: 520px;
+  max-height: calc(100dvh - 32px);
 }
 
 .cam-video {
+  flex: 1 1 auto;
+  min-height: 0;
   width: 100%;
   border-radius: var(--radius);
   background: #000;
-  aspect-ratio: 3 / 4;
   object-fit: cover;
   box-shadow: var(--shadow-lg);
 }
 
 .cam-controls {
+  flex: 0 0 auto;
   display: flex;
   gap: 12px;
   margin-top: 14px;
